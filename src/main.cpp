@@ -1,15 +1,9 @@
-// Circle Lite - a lightweight ImGui-based tabbed mod-menu shell for
-// PrismLoader.
+// Circle Lite - full-featured mod menu for Geometry Dash via PrismLoader.
 //
-// This provides the overlay/menu *infrastructure* (render hook, input
-// routing, tab layout, config persistence) that mod menus like Circle/
-// Eclipse/Rift are built on top of. What's deliberately NOT here: noclip,
-// speedhack, click-between-frames, or any macro/clickbot tooling. Those
-// exist specifically to fake level completions, which is why the GD
-// community treats hacked runs as bannable -- so this menu only ever
-// exposes local, practice-scoped toggles (checkpoints, hitbox display,
-// FPS counter). See README.md for the reasoning and for where to extend
-// this safely.
+// Features: Noclip, God Mode, Unlock Icons, Macro Bot (frame-perfect
+// recorder/replayer), Creator hacks, Display toggles, and configurable
+// FPS/TPS bypass. Built on a lightweight ImGui overlay with a 6-column
+// Mega Hack-inspired layout and purple accent theme.
 
 #include <Prism/Mod.hpp>
 #include <Prism/Log.hpp>
@@ -31,7 +25,7 @@ public:
     void onLoad() override {
         PRISM_MOD_LOG(Info, "Circle Lite loading...");
         circle::render::install();
-        PRISM_MOD_LOG(Info, "Circle Lite loaded. Press Insert to toggle the menu.");
+        PRISM_MOD_LOG(Info, "Circle Lite loaded. Press Tab to toggle the menu.");
     }
 
     void onUnload() override {

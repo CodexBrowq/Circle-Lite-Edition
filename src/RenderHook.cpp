@@ -1,5 +1,6 @@
 #include "RenderHook.hpp"
 #include "Menu.hpp"
+#include "Bot.hpp"
 
 #include <MinHook.h>
 #include <imgui.h>
@@ -23,7 +24,7 @@ WNDPROC   g_originalWndProc = nullptr;
 bool      g_imguiReady = false;
 std::atomic<bool> g_menuOpen{false};
 
-bool g_prevInsert = false;
+bool g_prevTab = false;
 
 LRESULT CALLBACK wndProcHook(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (g_imguiReady) {
@@ -67,12 +68,12 @@ void ensureImguiInit(HDC hdc) {
 }
 
 void pollToggleHotkey() {
-    bool insert = (GetAsyncKeyState(VK_INSERT) & 0x8000) != 0;
-    if (insert && !g_prevInsert) {
+    bool tab = (GetAsyncKeyState(VK_TAB) & 0x8000) != 0;
+    if (tab && !g_prevTab) {
         g_menuOpen.store(!g_menuOpen.load());
         ImGui::GetIO().MouseDrawCursor = g_menuOpen.load();
     }
-    g_prevInsert = insert;
+    g_prevTab = tab;
 }
 
 BOOL WINAPI hookedSwapBuffers(HDC hdc) {
@@ -80,6 +81,8 @@ BOOL WINAPI hookedSwapBuffers(HDC hdc) {
 
     if (g_imguiReady) {
         pollToggleHotkey();
+
+        circle::bot::update();
 
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplWin32_NewFrame();
