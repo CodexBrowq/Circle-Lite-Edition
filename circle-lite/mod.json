@@ -1,0 +1,8 @@
+{
+    "id": "circle-lite",
+    "name": "Circle Lite",
+    "version": "0.1.0",
+    "author": "YourName",
+    "description": "A lightweight ImGui-based tabbed mod menu shell for PrismLoader, with QoL/practice toggles wired in.",
+    "loaderVersion": ">=0.1.0"
+}
