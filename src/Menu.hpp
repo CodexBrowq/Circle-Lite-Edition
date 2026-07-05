@@ -2,17 +2,39 @@
 
 namespace circle::menu {
 
-// All state here is QoL/practice-scoped on purpose -- see project README
-// for why gameplay-affecting toggles (noclip/speedhack/etc.) aren't part
-// of this menu.
 struct MenuState {
+    // Player
+    bool noclip       = false;
+    bool godMode      = false;
+    bool practiceFix  = false;
+    bool safeMode     = false;
+    bool noDeathEffect = false;
+
+    // Bypass
+    int   fpsBypass   = 240;
+    int   tpsBypass   = 240;
+    float speedhack   = 1.0f;
+    bool  noTransition = false;
+    bool  noRespawn   = false;
+
+    // Display
     bool showHitboxes   = false;
     bool showFpsOverlay = true;
-    int  checkpointSlot = 0;
+    bool showPulse      = false;
+    bool showHud        = true;
+    bool layoutMode     = false;
+
+    // Bot
+    bool  botRecording = false;
+    bool  botPlaying   = false;
+    int   botSlot      = 0;
+    int   botFrame     = 0;
+
+    // Config
+    int checkpointSlot = 0;
 };
 
-// Called once per frame (only while the overlay is open) from RenderHook.
-// Draws the tabbed window and all category contents.
 void draw();
+void applyStyle();
 
 } // namespace circle::menu
